@@ -2,32 +2,37 @@
 name: academic-writer-hub
 description: >-
   Orquestador central universal de redacción académica, figuras científicas,
-  presentaciones y auditoría documental. Activar cuando el usuario pida redactar
+  presentaciones y auditoría documental con soporte dual (Modo Quirúrgico y Modo
+  PaperOrchestra multi-agente). Activar cuando el usuario pida redactar
   paper/tesis/capítulo, trabajar sobre cualquier archivo Word (.docx) o manuscrito
-  base, hacer figura/gráfico científico, presentación de defensa/póster, auditar
+  base, generar un artículo completo desde datos/notas crudas, convertir una tesis
+  en paper, hacer figura/gráfico científico, presentación de defensa/póster, auditar
   estilo y normativa institucional, buscar bibliografía o DOI, compilar LaTeX/Word,
-  procesar PDFs académicos o convertir Markdown en diapositivas. Resuelve duplicados
-  seleccionando una única skill oficial por intención.
+  procesar PDFs académicos o convertir Markdown en diapositivas.
 ---
 
 # Academic Writer Hub
 
-Centro universal de enrutamiento para producción científica, artículos indexados y trabajos de grado. Funciona con **cualquier archivo Word (`.docx`), manuscrito base (`.md`/`.tex`), plantilla de estilos o manual institucional** que entregue el usuario.
+Centro universal de enrutamiento para producción científica, artículos indexados y trabajos de grado. Funciona con **cualquier archivo Word (`.docx`), manuscrito base (`.md`/`.tex`), datos crudos, plantilla de estilos o manual institucional** que entregue el usuario.
 
-> **Regla de oro:** Una sola skill autoritativa por intención. Nunca mezcles skills duplicadas en la misma tarea ni asumas rutas fijas: trabaja siempre sobre los archivos y normas que aporte el usuario en su proyecto activo.
+> **Regla de oro:** Una sola skill autoritativa por intención. Nunca mezcles skills duplicadas en la misma tarea ni asumas rutas fijas: trabaja siempre sobre los archivos y normas del proyecto activo.
 
-## Entradas Universales del Usuario
+## Pregunta Inicial Obligatoria (Selección de Modo)
 
-Antes de iniciar tareas de redacción, auditoría o compilación, solicita o identifica las entradas disponibles del proyecto actual (todas opcionales según la tarea):
-- `<manuscrito_base>`: archivo `.docx`, `.tex` o `.md` sobre el que se trabaja.
-- `<plantilla_estilos.docx>`: documento modelo opcional para heredar estilos de Word.
-- `<normativa_institucional>`: guía de estilo o reglamento (`.pdf` o `.md`) de la universidad o revista.
+Al iniciar una sesión con esta skill (salvo que el usuario ya haya indicado el modo de forma explícita), **pregunta siempre antes de ejecutar**:
+
+1. **¿Qué modo de trabajo prefieres usar?**
+   - **Modo Quirúrgico (por defecto):** tareas puntuales (editar un capítulo/sección, crear una figura o diapositivas, auditar estilo/formato de un `.docx`).
+   - **Modo PaperOrchestra (multi-agente *end-to-end*):** construir un manuscrito o paper completo desde notas/datos crudos o convertir una tesis en artículo publicable mediante los 5 roles (*Outline → Literature Review → Plotting → Section Writing → Content Refinement*).
+     - Si elige **PaperOrchestra**, preguntar además: **¿Flujo nativo con las skills instaladas** *(español o inglés, Word `.docx` o LaTeX `.tex`)* **o repositorio oficial `google-research/paper-orchestra`** *(LaTeX en inglés si está clonado en `<PAPER_ORCHESTRA_DIR>`)***?**
+2. **¿Cuáles son tus archivos base (opcionales según la tarea)?** `<manuscrito_base>`, `<datos_o_notas_crudas>`, `<plantilla_estilos.docx>`, `<normativa_institucional>`.
 
 ## Tabla de Decisión
 
 | Intención del usuario | Skill o referencia autoritativa | Orden de trabajo |
 | :--- | :--- | :--- |
-| **Redactar paper/tesis/capítulo (Word o texto base)** | [references/writing.md](references/writing.md) + `academic-paper-toolkit` | 1) Fuentes/DOI → 2) Borrador (`NeuroWriter` o redacción estructurada) → 3) Estilo (`TinyStyler`) → 4) Auditoría (`StyleGuard`) |
+| **Generar paper/manuscrito completo desde datos crudos (Modo PaperOrchestra)** | [references/writing.md](references/writing.md) + [references/pipeline.md](references/pipeline.md) | 1) *Outline* → 2) *Literature Review* (`academic-paper-toolkit`) → 3) *Plotting* (`scientific-plotting`) → 4) *Section Writing* (Word o `latex-paper-assistant`) → 5) *Content Refinement* (*peer-review* + `TinyStyler`/`StyleGuard`) |
+| **Redactar paper/tesis/capítulo (Modo Quirúrgico)** | [references/writing.md](references/writing.md) + `academic-paper-toolkit` | 1) Fuentes/DOI → 2) Borrador (`NeuroWriter` o redacción estructurada) → 3) Estilo (`TinyStyler`) → 4) Auditoría (`StyleGuard`) |
 | **Auditar estilo y formato contra un manual o plantilla** | [references/writing.md](references/writing.md) + [references/pipeline.md](references/pipeline.md) | 1) Extraer/cargar reglas desde `<normativa_institucional>` → 2) Evaluar estilo (`TinyStyler`) → 3) Auditar estructura/formato (`StyleGuard`) |
 | **Ensamblar manuscrito Word (`.docx`) y exportar PDF** | [references/pipeline.md](references/pipeline.md) | 1) Unificar capítulos en `.docx` → 2) Aplicar estilos desde `<plantilla_estilos.docx>` → 3) Actualizar índices y paginación → 4) Exportar PDF con marcadores |
 | **Redactar o compilar paper en LaTeX / arXiv** | `latex-paper-assistant` | 1) Plantilla revista (`IEEEtran`/`elsarticle`/`acmart`) → 2) Tablas `booktabs` + `cleveref` → 3) Validar `.bib` → 4) Compilar/empaquetar |
@@ -45,8 +50,6 @@ Antes de iniciar tareas de redacción, auditoría o compilación, solicita o ide
 
 ## Resolución de Duplicados (Reglas Fijas)
 
-Cuando varias skills instaladas compiten por una misma intención, esta hub impone **un único ganador**:
-
 - **Defensa / charla científica** → `scientific-slides` *(desplaza a `ppt-master`, `dashi-ppt`, `theme-factory`)*
 - **Póster científico** → `pptx-posters` *(desplaza a `pptx` y `ppt-master` para pósteres)*
 - **Markdown → Slides** → `slidev` *(desplaza a `marp-slide`)*
@@ -55,16 +58,14 @@ Cuando varias skills instaladas compiten por una misma intención, esta hub impo
 
 ## Referencias Especializadas
 
-Lee únicamente el archivo correspondiente a la fase activa:
-
-1. [references/writing.md](references/writing.md) — Flujo universal de redacción y auditoría (`NeuroWriter` → `TinyStyler` → `StyleGuard` + citación).
+1. [references/writing.md](references/writing.md) — Modo Quirúrgico (`NeuroWriter` → `TinyStyler` → `StyleGuard`) y **Modo PaperOrchestra (5 agentes)**.
 2. [references/figures.md](references/figures.md) — Estándares de revistas (`scientific-plotting`, 300 DPI, SVG/PDF, paletas accesibles) y diagramas (`mermaid-diagrams` / `svg-diagram`).
 3. [references/slides.md](references/slides.md) — Matriz de selección de presentaciones (defensa, congreso, póster, Beamer/Reveal/Slidev) y mapa de skills desplazadas.
-4. [references/pipeline.md](references/pipeline.md) — Pipeline universal de compilación Word (`.docx`) y exportación PDF con marcadores e índices automáticos.
+4. [references/pipeline.md](references/pipeline.md) — Pipeline universal de compilación Word (`.docx` → PDF) y salida LaTeX/arXiv desde PaperOrchestra.
 
 ## Protocolo de Ejecución
 
-1. Identifica la intención principal del usuario en la **Tabla de Decisión** y confirma sus archivos de entrada (`<manuscrito_base>`, `<plantilla_estilos.docx>`, `<normativa_institucional>` si aplican).
-2. Lee la referencia correspondiente en `references/` y el `SKILL.md` de la skill elegida.
-3. Si la tarea combina dominios, encadena respetando el orden: **Investigación → Redacción/Estilo → Figuras → Pipeline Word/LaTeX → Presentación**.
+1. Ejecuta la **Pregunta Inicial Obligatoria** si el usuario no indicó aún el modo (**Quirúrgico** vs. **PaperOrchestra**) o faltan los archivos base.
+2. Enruta la intención en la **Tabla de Decisión** y lee la referencia correspondiente en `references/` más el `SKILL.md` de la skill elegida.
+3. Si se combinan dominios, respeta el orden: **Investigación → Esquema/Redacción/Refinamiento → Figuras → Pipeline Word/LaTeX → Presentación**.
 4. Verifica siempre la salida antes de entregar al usuario (sin sobrescribir originales sin respaldo).
