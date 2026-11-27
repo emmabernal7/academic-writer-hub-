@@ -1,0 +1,124 @@
+{
+  "hub": {
+    "name": "academic-writer-hub",
+    "version": "1.0.0",
+    "description": "Orquestador central universal de redacción académica, figuras científicas, presentaciones y auditoría documental (Modo Quirúrgico + Modo PaperOrchestra)."
+  },
+  "upstream_skills": [
+    {
+      "name": "scientific-slides",
+      "role": "Presentaciones de defensa, seminarios y congresos (PPTX / Beamer)",
+      "package": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "skill": "scientific-slides",
+      "license": "MIT"
+    },
+    {
+      "name": "pptx-posters",
+      "role": "Pósteres científicos editables (.pptx) con auditoría de imprenta",
+      "package": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "skill": "pptx-posters",
+      "license": "MIT"
+    },
+    {
+      "name": "slidev",
+      "role": "Conversión Markdown → diapositivas técnicas (Vue, KaTeX, Mermaid)",
+      "package": "https://github.com/antfu/skills",
+      "skill": "slidev",
+      "license": "MIT"
+    },
+    {
+      "name": "pptx",
+      "role": "Lectura, edición OOXML y validación de archivos .pptx / .potx existentes",
+      "package": "https://github.com/anthropics/skills",
+      "skill": "pptx",
+      "license": "Proprietary (Anthropic)"
+    },
+    {
+      "name": "mermaid-diagrams",
+      "role": "Esquemas metodológicos y diagramas de flujo en Mermaid",
+      "package": "https://github.com/softaworks/agent-toolkit",
+      "skill": "mermaid-diagrams",
+      "license": "MIT"
+    },
+    {
+      "name": "svg-diagram",
+      "role": "Diagramas vectoriales SVG técnicos con control geométrico exacto",
+      "package": "https://github.com/bybit-exchange/svg-diagram",
+      "skill": "svg-diagram",
+      "license": "MIT"
+    },
+    {
+      "name": "ai-image-generation",
+      "role": "Ilustraciones conceptuales y graphical abstracts (no cuantitativos)",
+      "package": "https://github.com/inference-sh/skills",
+      "skill": "ai-image-generation",
+      "license": "MIT"
+    }
+  ],
+  "bundled_skills": [
+    {
+      "name": "academic-paper-toolkit",
+      "role": "Búsqueda Crossref/Scholar/ORCID/Scopus, metadatos DOI, citas y Zotero",
+      "path": "bundled-skills/academic-paper-toolkit"
+    },
+    {
+      "name": "latex-paper-assistant",
+      "role": "Redacción, tablas booktabs, citas BibTeX, compilación y empaquetado arXiv",
+      "path": "bundled-skills/latex-paper-assistant"
+    },
+    {
+      "name": "scientific-plotting",
+      "role": "Gráficos cuantitativos publicables (Nature/IEEE/Science/Cell/PNAS, ≥300 DPI, SVG/PDF)",
+      "path": "bundled-skills/scientific-plotting"
+    },
+    {
+      "name": "revealjs-slides",
+      "role": "Presentaciones web interactivas HTML con KaTeX y navegación 2D",
+      "path": "bundled-skills/revealjs-slides"
+    },
+    {
+      "name": "pdfcraft",
+      "role": "Lectura, OCR, edición, anotación y auditoría de archivos PDF",
+      "path": "bundled-skills/pdfcraft"
+    },
+    {
+      "name": "document-enhancer",
+      "role": "Limpieza, enderezado y super-resolución 4x (Real-ESRGAN) para escaneos",
+      "path": "bundled-skills/document-enhancer",
+      "optional_weights_url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth",
+      "optional_weights_relpath": "scripts/RealESRGAN_x4plus.pth"
+    }
+  ],
+  "displaced_skills": [
+    { "name": "ppt-master", "replaced_by": "scientific-slides + pptx" },
+    { "name": "dashi-ppt", "replaced_by": "scientific-slides / revealjs-slides" },
+    { "name": "marp-slide", "replaced_by": "slidev" },
+    { "name": "theme-factory", "replaced_by": "scientific-slides / scientific-plotting" }
+  ],
+  "optional_external_repos": [
+    {
+      "id": "paper-orchestra",
+      "name": "Google PaperOrchestra",
+      "role": "Pipeline oficial multi-agente en LaTeX desde notas/datos crudos (inglés)",
+      "repo": "https://github.com/google-research/paper-orchestra.git"
+    },
+    {
+      "id": "tinystyler",
+      "name": "TinyStyler",
+      "role": "Evaluación y transferencia de estilo académico mediante Style-Embedding",
+      "repo": "https://github.com/zacharyhorvitz/TinyStyler.git"
+    },
+    {
+      "id": "styleguard",
+      "name": "StyleGuard",
+      "role": "Auditoría y formateo de manuscritos Word (.docx) contra manuales institucionales",
+      "repo": "https://github.com/antiv/styleguard.git"
+    },
+    {
+      "id": "neurowriter",
+      "name": "NeuroWriter",
+      "role": "Generación neuronal de borradores estilísticos",
+      "repo": "https://github.com/albarji/neurowriter.git"
+    }
+  ]
+}

@@ -1,19 +1,67 @@
 # Academic Writer Hub (Antigravity Global Skill)
 
-Orquestador central universal de **redacción académica, figuras científicas, presentaciones y auditoría documental** diseñado como skill global para Google Antigravity, con soporte dual (**Modo Quirúrgico** y **Modo PaperOrchestra multi-agente**).
+Orquestador central universal de **redacción académica, figuras científicas, presentaciones y auditoría documental** para Google Antigravity, con soporte dual (**Modo Quirúrgico** y **Modo PaperOrchestra multi-agente**) e **instalador automático de sus 13 skills activas**.
 
-Funciona con **cualquier archivo Word (`.docx`), manuscrito base (`.md`/`.tex`), datos/notas crudas, plantilla de estilos o manual institucional** que entregue el usuario, resolviendo solapamientos entre skills instaladas mediante una única skill autoritativa por intención.
+Funciona con **cualquier archivo Word (`.docx`), manuscrito base (`.md`/`.tex`), datos/notas crudas, plantilla de estilos o manual institucional**, resolviendo solapamientos mediante una única skill autoritativa por intención.
 
 ---
 
-## Modos de Ejecución (Selección Interactiva al Iniciar)
+## Instalación Automática (1 Comando)
 
-Al invocar la skill (si el usuario no indicó el modo previamente), el agente pregunta qué modo ejecutar:
+Clona el repositorio y ejecuta el instalador (instala `academic-writer-hub`, copia las 6 skills personalizadas incluidas, descarga automáticamente las 7 skills públicas upstream vía `npx skills` y te pregunta si deseas clonar **Google PaperOrchestra**, `TinyStyler`, `StyleGuard` o `NeuroWriter`):
 
-1. **Modo Quirúrgico (por defecto):** ideal para tareas puntuales — redactar o pulir un capítulo, generar una figura específica, armar diapositivas o auditar un `.docx` contra una normativa.
-2. **Modo PaperOrchestra (multi-agente *end-to-end*):** ideal para construir un paper o manuscrito completo a partir de datos/notas crudas o convertir una tesis en artículo publicable mediante el flujo de 5 roles (*Outline → Literature Review → Plotting → Section Writing → Content Refinement*), permitiendo elegir entre:
-   - **Flujo nativo en Antigravity** (español o inglés; salida Word `.docx` o LaTeX `.tex` usando tus skills instaladas).
-   - **Repositorio oficial `google-research/paper-orchestra`** (opcional, si está clonado localmente para papers en LaTeX en inglés).
+```powershell
+git clone https://github.com/emmabernal7/academic-writer-hub-.git
+cd academic-writer-hub-
+.\install.ps1
+```
+
+*(También puedes hacer doble clic en `install.bat`. Para modo desatendido: `.\install.ps1 -SkipOptional` o `.\install.ps1 -IncludePaperOrchestra`.)*
+
+---
+
+## Modos de Ejecución (Pregunta Inicial Interactiva)
+
+Al iniciar la skill (si no indicaste el modo previamente), el agente pregunta:
+
+1. **Modo Quirúrgico (por defecto):** tareas puntuales (editar un capítulo/sección, crear una figura o diapositivas, auditar formato/estilo de un `.docx`).
+2. **Modo PaperOrchestra (multi-agente *end-to-end*):** generar un paper o manuscrito completo desde datos/notas crudas o convertir una tesis en artículo publicable mediante los 5 roles (*Outline → Literature Review → Plotting → Section Writing → Content Refinement*), eligiendo entre:
+   - **Flujo nativo en Antigravity** (español o inglés; Word `.docx` o LaTeX `.tex`, sin dependencias externas).
+   - **Repositorio oficial [`google-research/paper-orchestra`](https://github.com/google-research/paper-orchestra)** (opcional; puede clonarse durante `install.ps1`).
+
+---
+
+## Ecosistema de 17 Skills Evaluadas (13 Activas + 4 Desplazadas)
+
+### A. 7 Skills Públicas Upstream (descargadas automáticamente por `install.ps1`)
+| Skill | Origen Oficial | Función Asignada |
+| :--- | :--- | :--- |
+| `scientific-slides` | `K-Dense-AI/scientific-agent-skills` | Presentaciones de defensa, seminarios y congresos (PPTX / Beamer) |
+| `pptx-posters` | `K-Dense-AI/scientific-agent-skills` | Pósteres científicos editables (`.pptx`) con auditoría de imprenta |
+| `slidev` | `antfu/skills` | Markdown → diapositivas técnicas (Vue, KaTeX, Mermaid) |
+| `pptx` | `anthropics/skills` | Lectura, edición OOXML y validación de `.pptx` / `.potx` existentes |
+| `mermaid-diagrams` | `softaworks/agent-toolkit` | Esquemas metodológicos y diagramas de flujo |
+| `svg-diagram` | `bybit-exchange/svg-diagram` | Diagramas vectoriales SVG a medida (respaldo de Mermaid) |
+| `ai-image-generation` | `inference-sh/skills` | Ilustraciones conceptuales / *graphical abstracts* (no cuantitativos) |
+
+### B. 6 Skills Personalizadas Incluidas (`bundled-skills/`, instaladas por `install.ps1`)
+| Skill | Función Asignada |
+| :--- | :--- |
+| `academic-paper-toolkit` | Búsqueda Crossref/Scholar/ORCID/Scopus, DOI, citas y Zotero |
+| `latex-paper-assistant` | Redacción, tablas `booktabs`, BibTeX, compilación y empaquetado arXiv |
+| `scientific-plotting` | Gráficos publicables (Nature/IEEE/Science/Cell/PNAS, ≥ 300 DPI, SVG/PDF) |
+| `revealjs-slides` | Presentaciones web interactivas HTML con KaTeX y navegación 2D |
+| `pdfcraft` | Lectura, OCR, edición, anotación y auditoría de PDFs |
+| `document-enhancer` | Limpieza, enderezado y super-resolución 4x (Real-ESRGAN) de escaneos |
+
+### C. 4 Skills Duplicadas Desplazadas (no se instalan por defecto)
+`ppt-master` (→ `scientific-slides` + `pptx`), `dashi-ppt` (→ `scientific-slides` / `revealjs-slides`), `marp-slide` (→ `slidev`) y `theme-factory` (→ paletas de `scientific-slides` / `scientific-plotting`).
+
+### D. Repositorios Externos Opcionales (no son skills; clonables en `install.ps1`)
+- **[Google PaperOrchestra](https://github.com/google-research/paper-orchestra)** — Pipeline oficial multi-agente en LaTeX.
+- **[TinyStyler](https://github.com/zacharyhorvitz/TinyStyler)** — Evaluación/transferencia de estilo textual.
+- **[StyleGuard](https://github.com/antiv/styleguard)** — Auditoría de formato Word contra manuales institucionales.
+- **[NeuroWriter](https://github.com/albarji/neurowriter)** — Generación neuronal de borradores.
 
 ---
 
@@ -21,45 +69,15 @@ Al invocar la skill (si el usuario no indicó el modo previamente), el agente pr
 
 ```text
 academic-writer-hub/
-├── SKILL.md                  # Enrutador principal (pregunta de modo + Tabla de Decisión + duplicados)
+├── SKILL.md                  # Enrutador principal (pregunta de modo + Tabla de Decisión)
 ├── references/
-│   ├── writing.md            # Modo Quirúrgico (NeuroWriter → TinyStyler → StyleGuard) + Modo PaperOrchestra
-│   ├── figures.md            # Estándares scientific-plotting (300 DPI, SVG/PDF, Okabe-Ito) + Mermaid/SVG
-│   ├── slides.md             # Matriz de presentaciones (defensa, póster, Beamer/Reveal/Slidev)
-│   └── pipeline.md           # Pipeline universal Word (.docx → PDF) y LaTeX/arXiv (incl. salida PaperOrchestra)
-├── README.md
-├── .gitignore
-└── subir_a_github.bat        # Sincroniza desde la skill activa y sube cambios a GitHub
+│   ├── writing.md            # Modo Quirúrgico + Modo PaperOrchestra (5 agentes)
+│   ├── figures.md            # Estándares scientific-plotting + Mermaid/SVG
+│   ├── slides.md             # Matriz de presentaciones y skills desplazadas
+│   └── pipeline.md           # Pipeline universal Word (.docx → PDF) y LaTeX/arXiv
+├── bundled-skills/           # 6 skills personalizadas portables
+├── dependencies.json         # Manifiesto de las 13 skills activas + 4 repos opcionales
+├── install.ps1 / install.bat # Instalador automático interactivo
+├── subir_a_github.bat        # Sincroniza SKILL.md + references/ y sube a GitHub
+└── README.md
 ```
-
-## Tabla de Enrutamiento Principal
-
-| Intención | Skill / Referencia Autoritativa |
-| :--- | :--- |
-| **Generar paper/manuscrito completo desde datos crudos (PaperOrchestra)** | `references/writing.md` + `references/pipeline.md` (5 roles multi-agente) |
-| **Redactar paper / tesis / capítulo (Modo Quirúrgico)** | `references/writing.md` (`NeuroWriter` → `TinyStyler` → `StyleGuard`) + `academic-paper-toolkit` |
-| **Auditar estilo y formato contra manual o plantilla** | `references/writing.md` + `references/pipeline.md` (`TinyStyler` + `StyleGuard`) |
-| **Ensamblar manuscrito Word (`.docx`) y exportar PDF** | `references/pipeline.md` |
-| **Paper o manuscrito en LaTeX / arXiv** | `latex-paper-assistant` |
-| **Buscar bibliografía, DOI o sincronizar Zotero** | `academic-paper-toolkit` |
-| **Hacer figura / gráfico científico publicable** | `scientific-plotting` + `references/figures.md` |
-| **Esquemas y diagramas metodológicos** | `mermaid-diagrams` *(respaldo vectorial: `svg-diagram`)* |
-| **Ilustración conceptual / arte con IA** | `ai-image-generation` |
-| **Presentación de defensa / congreso** | `scientific-slides` + `references/slides.md` |
-| **Póster científico editable (`.pptx`)** | `pptx-posters` |
-| **Convertir Markdown a slides** | `slidev` |
-| **Presentación web interactiva HTML/KaTeX** | `revealjs-slides` |
-| **Editar `.pptx` / `.potx` existente** | `pptx` |
-| **Procesar, anotar, OCR o auditar PDF** | `pdfcraft` *(limpieza previa de escaneos: `document-enhancer`)* |
-
-## Instalación en Antigravity
-
-Copia `SKILL.md` y la carpeta `references/` dentro de tu directorio global de skills de Antigravity:
-
-```powershell
-$target = "$env:USERPROFILE\.gemini\config\skills\academic-writer-hub"
-New-Item -ItemType Directory -Force -Path $target | Out-Null
-Copy-Item -Path ".\SKILL.md", ".\references" -Destination $target -Recurse -Force
-```
-
-Antigravity descubrirá automáticamente la skill `academic-writer-hub` en la siguiente sesión o subagente.

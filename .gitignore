@@ -7,11 +7,15 @@ desktop.ini
 *.tmp
 *.bak
 
-# Python cache
+# Python cache & model weights
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+*.pth
+
+# Cloned optional external repositories
+external_tools/
 
 # Secrets / environment variables
 .env
