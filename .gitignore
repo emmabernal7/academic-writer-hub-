@@ -1,0 +1,18 @@
+# OS & Editor temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*.docx
+~$*.pptx
+*.tmp
+*.bak
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets / environment variables
+.env
+.env.*
